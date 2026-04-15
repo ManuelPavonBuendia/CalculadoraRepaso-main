@@ -1,17 +1,16 @@
 package com.example.gs.dam.psp.ejeciciopsp.util.hash;
 
 import java.security.MessageDigest;
-import java.util.logging.Logger;
+import java.nio.charset.StandardCharsets;
 
+import com.example.gs.dam.psp.ejeciciopsp.util.excepciones.HashException;
 import com.example.gs.dam.psp.ejeciciopsp.util.logs.LogMessages;
 import com.example.gs.dam.psp.ejeciciopsp.util.logs.LogsUtil;
 
 public class HashUtil {
 
     // Constantes
-    private static final String LOGGER_NAME = "Cliente";
     private static final String ALGORITMO_SHA = "SHA-256";
-    private static final String CHARSET_UTF8 = "UTF-8";
     private static final int FACTOR_LONG_HEX = 2;
     private static final int INDICE_INICIO = 0;
     private static final int LONGITUD_BYTE = 1;
@@ -19,9 +18,13 @@ public class HashUtil {
     private static final char CHAR_PAD_HEX = '0';
 
     public static String convertirSHA256(String cadena) throws HashException {
-        MessageDigest md = MessageDigest.getInstance(ALGORITMO_SHA);
-        byte[] hash = md.digest(cadena.getBytes(CHARSET_UTF8));
-        return bytesToHex(hash);
+        try {
+            MessageDigest md = MessageDigest.getInstance(ALGORITMO_SHA);
+            byte[] hash = md.digest(cadena.getBytes(StandardCharsets.UTF_8));
+            return bytesToHex(hash);
+        } catch (Exception e) {
+            throw new HashException("Error al generar hash", e);
+        }
     }
 
     private static String bytesToHex(byte[] hash) {

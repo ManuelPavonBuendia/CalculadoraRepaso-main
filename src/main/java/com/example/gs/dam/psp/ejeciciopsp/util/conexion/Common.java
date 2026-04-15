@@ -19,11 +19,11 @@ public class Common {
         escritor = new BufferedWriter(new OutputStreamWriter(cliente.getOutputStream()));
     }
 
-    public static String leer() throws IOException {
+    public String leer() throws IOException {
         return lector.readLine();
     }
 
-    public static void escribir(String mensaje) throws IOException {
+    public void escribir(String mensaje) throws IOException {
         escritor.write(mensaje);
         escritor.newLine();
         escritor.flush();

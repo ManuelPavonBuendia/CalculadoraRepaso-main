@@ -2,7 +2,6 @@ package com.example.gs.dam.psp.ejeciciopsp.controlador;
 
 import java.io.IOException;
 import java.net.Socket;
-import java.util.logging.Logger;
 
 import com.example.gs.dam.psp.ejeciciopsp.modelo.Calculadora;
 import com.example.gs.dam.psp.ejeciciopsp.util.cifrado.AESUtil;

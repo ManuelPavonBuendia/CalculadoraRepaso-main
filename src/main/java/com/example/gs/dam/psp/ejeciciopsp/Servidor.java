@@ -3,7 +3,6 @@ package com.example.gs.dam.psp.ejeciciopsp;
 import java.io.IOException;
 import java.net.ServerSocket;
 import java.net.Socket;
-import java.util.logging.Logger;
 
 import com.example.gs.dam.psp.ejeciciopsp.controlador.HiloCalculadora;
 import com.example.gs.dam.psp.ejeciciopsp.util.logs.LogMessages;

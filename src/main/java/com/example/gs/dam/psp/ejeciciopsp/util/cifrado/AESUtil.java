@@ -2,9 +2,12 @@ package com.example.gs.dam.psp.ejeciciopsp.util.cifrado;
 
 import java.security.Key;
 import java.util.Base64;
+import java.nio.charset.StandardCharsets;
 
 import javax.crypto.Cipher;
 import javax.crypto.spec.SecretKeySpec;
+
+import com.example.gs.dam.psp.ejeciciopsp.util.excepciones.CifradoException;
 
 public class AESUtil {
 
@@ -17,26 +20,32 @@ public class AESUtil {
     private static final int MODO_DESENCRIPTAR = Cipher.DECRYPT_MODE;
 
     public static String cifrar(String mensaje, String pass) throws CifradoException {
+        try {
+            Key key = new SecretKeySpec(pass.getBytes(StandardCharsets.UTF_8), POSICION_INICIO, LONGITUD_CLAVE, ALGORITMO);
 
-        Key key = new SecretKeySpec(pass.getBytes(CHARSET), POSICION_INICIO, LONGITUD_CLAVE, ALGORITMO);
+            Cipher aes = Cipher.getInstance(TRANSFORMACION);
+            aes.init(MODO_ENCRIPTAR, key);
 
-        Cipher aes = Cipher.getInstance(TRANSFORMACION);
-        aes.init(MODO_ENCRIPTAR, key);
-
-        byte[] cifrado = aes.doFinal(mensaje.getBytes(CHARSET));
-        return Base64.getEncoder().encodeToString(cifrado);
+            byte[] cifrado = aes.doFinal(mensaje.getBytes(StandardCharsets.UTF_8));
+            return Base64.getEncoder().encodeToString(cifrado);
+        } catch (Exception e) {
+            throw new CifradoException("Error al cifrar", e);
+        }
     }
 
     public static String descifrar(String mensaje, String pass) throws CifradoException {
+        try {
+            Key key = new SecretKeySpec(pass.getBytes(StandardCharsets.UTF_8), POSICION_INICIO, LONGITUD_CLAVE, ALGORITMO);
 
-        Key key = new SecretKeySpec(pass.getBytes(CHARSET), POSICION_INICIO, LONGITUD_CLAVE, ALGORITMO);
+            Cipher aes = Cipher.getInstance(TRANSFORMACION);
+            aes.init(MODO_DESENCRIPTAR, key);
 
-        Cipher aes = Cipher.getInstance(TRANSFORMACION);
-        aes.init(MODO_DESENCRIPTAR, key);
+            byte[] cifrado = Base64.getDecoder().decode(mensaje);
+            byte[] descifrado = aes.doFinal(cifrado);
 
-        byte[] cifrado = Base64.getDecoder().decode(mensaje);
-        byte[] descifrado = aes.doFinal(cifrado);
-
-        return new String(descifrado, CHARSET);
+            return new String(descifrado, StandardCharsets.UTF_8);
+        } catch (Exception e) {
+            throw new CifradoException("Error al descifrar", e);
+        }
     }
 }

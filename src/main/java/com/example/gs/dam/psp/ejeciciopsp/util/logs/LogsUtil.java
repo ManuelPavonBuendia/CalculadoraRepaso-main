@@ -8,33 +8,27 @@ import java.util.logging.SimpleFormatter;
 public class LogsUtil {
 
     private static boolean inicializado = false;
-    private static Logger logger;
-
-    public static final Logger LOGGER = getLogger();
 
     private static final String RUTA_LOG = "src/ficherosLog/app.log";
     private static final String NOMBRE_LOGGER = "Cliente";
+    public static final Logger LOGGER = Logger.getLogger(NOMBRE_LOGGER);
 
     public static Logger getLogger() {
-        if (logger == null) {
-            logger = Logger.getLogger(NOMBRE_LOGGER);
+        if (!inicializado) {
+            try {
+                FileHandler fh = new FileHandler(RUTA_LOG, true);
+                fh.setFormatter(new SimpleFormatter());
 
-            if (!inicializado) {
-                try {
-                    FileHandler fh = new FileHandler(RUTA_LOG, true);
-                    fh.setFormatter(new SimpleFormatter());
+                LOGGER.addHandler(fh);
+                LOGGER.setUseParentHandlers(false);
 
-                    logger.addHandler(fh);
-                    logger.setUseParentHandlers(false);
+                inicializado = true;
 
-                    inicializado = true;
-
-                } catch (IOException e) {
-                    e.printStackTrace();
-                }
+            } catch (IOException e) {
+                e.printStackTrace();
             }
         }
 
-        return logger;
+        return LOGGER;
     }
 }

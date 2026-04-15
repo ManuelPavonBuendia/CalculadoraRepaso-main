@@ -1,6 +1,7 @@
 package com.example.gs.dam.psp.ejeciciopsp.vista;
 
 import java.util.Scanner;
+import com.example.gs.dam.psp.ejeciciopsp.util.excepciones.NumeroInvalidoException;
 
 public class VistaCliente {
 

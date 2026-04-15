@@ -1,7 +1,6 @@
 package com.example.gs.dam.psp.ejeciciopsp;
 
 import java.net.Socket;
-import java.util.logging.Logger;
 
 import com.example.gs.dam.psp.ejeciciopsp.controlador.ClienteControlador;
 import com.example.gs.dam.psp.ejeciciopsp.modelo.Calculadora;
